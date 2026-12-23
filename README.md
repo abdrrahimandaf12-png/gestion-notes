@@ -30,7 +30,6 @@ utilisateurs.
 - [Tests fonctionnels](#tests-fonctionnels)
 - [Maintenance](#maintenance)
 - [Déploiement en production](#déploiement-en-production)
-- [Rapport de projet](#rapport-de-projet)
 - [Licence](#licence)
 
 ---
@@ -116,8 +115,7 @@ gestion_notes/
 │       ├── script.js          Menu mobile, confirmations, interactions
 │       └── dashboard.js       Graphiques, filtres, matrice, auto-rafraîchissement
 ├── config/
-│   ├── connexion.php          Session sécurisée + PDO + BASE_URL
-│   └── openai.php             Client OpenAI optionnel (non requis)
+│   └── connexion.php          Session sécurisée + PDO + BASE_URL
 ├── dashboard/
 │   └── api.php                API JSON du tableau de bord (utilise dashboard_data())
 ├── database/
@@ -149,7 +147,6 @@ gestion_notes/
 │   ├── saisie.php             Saisie / modification / suppression
 │   ├── import.php             Import CSV
 │   └── export.php             Export CSV
-├── rapport/                   Rapport de projet (PDF, DOCX, scripts Python)
 ├── scripts/
 │   └── remplir_notes.php      Pré-remplissage des notes manquantes
 ├── utilisateurs/              Gestion des comptes (admin)
@@ -165,7 +162,6 @@ gestion_notes/
 ├── verify_code.php            Étape 2 : vérification du code
 ├── reset_password.php         Étape 3 : nouveau mot de passe
 ├── send_mail.php              Envoi SMTP (PHPMailer)
-├── test_mail.php              Test SMTP (à supprimer en production)
 ├── .env.example               Modèle de configuration (à copier en .env)
 ├── .gitignore                 Exclut .env et vendor/
 ├── composer.json / composer.lock
@@ -475,9 +471,6 @@ MAIL_USER=votre_compte@example.com
 MAIL_PASS=VOTRE_CLE_SMTP
 MAIL_FROM=expediteur_verifie@example.com
 MAIL_FROM_NAME="EST Dakhla"
-
-# --- Optionnel (config/openai.php) ---
-OPENAI_API_KEY=
 ```
 
 Points importants :
@@ -494,17 +487,12 @@ Points importants :
 
 ## Comptes de démonstration
 
-Si la base de démonstration utilisée pour le développement est présente, elle contient les
-comptes suivants :
+La base de démonstration utilisée en développement local contient trois profils
+(administrateur, enseignant, étudiant). **Les mots de passe ne sont pas publiés dans ce
+dépôt** : ils sont fournis séparément avec le jeu de démonstration. Sur une base vide, créez
+l'administrateur comme indiqué dans la section [Installation](#installation).
 
-| Rôle | E-mail | Mot de passe |
-|---|---|---|
-| Administrateur | `administrateur@edu.uiz.ac.ma` | `admin123` |
-| Enseignant | `el.idrissi@edu.uiz.ac.ma` | `prof123` |
-| Étudiant | `sara.alaoui@edu.uiz.ac.ma` | `etud123` |
-
-> ⚠️ **À modifier avant toute mise en ligne.** Ces comptes n'existent pas sur une base vide :
-> dans ce cas, créez l'administrateur comme indiqué plus haut.
+> ⚠️ **Changez tous les mots de passe de démonstration avant toute mise en ligne.**
 
 ---
 
@@ -626,10 +614,9 @@ Protections :
 
 ### Test
 
-Ouvrez <http://localhost/gestion_notes/test_mail.php> : un ✅ de succès doit s'afficher.
-Vérifiez aussi le dossier **Spam**.
-
-> ⚠️ Supprimez `test_mail.php` avant la mise en production.
+Vérifiez l'envoi réel en utilisant le parcours **Mot de passe oublié** sur
+<http://localhost/gestion_notes/forgot_password.php> : un code OTP doit arriver dans la boîte
+du compte concerné. Vérifiez aussi le dossier **Spam**.
 
 ---
 
@@ -726,7 +713,6 @@ mysqldump -u root -p gestion_notes > sauvegarde_gestion_notes.sql
 - [ ] Remplir `.env` avec les valeurs de production (base, SMTP, `APP_URL`).
 - [ ] Lancer `composer install --no-dev --optimize-autoloader`.
 - [ ] Changer tous les mots de passe de démonstration.
-- [ ] Supprimer `test_mail.php`.
 - [ ] Configurer SPF et DKIM sur le domaine d'envoi.
 - [ ] Vérifier que `.env` et `vendor/` ne sont pas exposés publiquement.
 - [ ] Mettre en place une sauvegarde régulière de la base.
@@ -737,21 +723,10 @@ mysqldump -u root -p gestion_notes > sauvegarde_gestion_notes.sql
 - [ ] `composer install` terminé
 - [ ] `.env` créé et rempli
 - [ ] Connexion admin fonctionnelle
-- [ ] `test_mail.php` affiche ✅
+- [ ] E-mail de test reçu (parcours OTP)
 - [ ] OTP reçu, valable 15 minutes et utilisable une seule fois
 - [ ] Verrouillage après 3 essais erronés
 - [ ] Import CSV et export PDF testés
-- [ ] `test_mail.php` supprimé avant mise en ligne
-
----
-
-## Rapport de projet
-
-Le dossier `rapport/` contient :
-
-- `Rapport_projet_gestion_notes.pdf` — rapport complet ;
-- `Rapport_projet_gestion_notes.docx` — version modifiable ;
-- les scripts Python de génération et de capture utilisés pour le rapport.
 
 ---
 
