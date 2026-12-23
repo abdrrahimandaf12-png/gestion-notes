@@ -31,6 +31,7 @@ utilisateurs.
 - [Maintenance](#maintenance)
 - [Déploiement en production](#déploiement-en-production)
 - [Rapport de projet](#rapport-de-projet)
+- [Licence](#licence)
 
 ---
 
@@ -751,6 +752,12 @@ Le dossier `rapport/` contient :
 - `Rapport_projet_gestion_notes.pdf` — rapport complet ;
 - `Rapport_projet_gestion_notes.docx` — version modifiable ;
 - les scripts Python de génération et de capture utilisés pour le rapport.
+
+---
+
+## Licence
+
+MIT — voir le fichier [`LICENSE`](LICENSE).
 
 ---
 
