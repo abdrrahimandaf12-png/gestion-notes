@@ -6,13 +6,18 @@ $u = utilisateur();
 
 $erreur = '';
 $succes = '';
-$nomActuel = $u['nom'];
-$emailActuel = $u['email']; // sera récupéré en BDD pour affichage
+$nomActuel = $u['nom'] ?? '';
+$emailActuel = $u['email'] ?? ''; // complété ci-dessous avec les valeurs en BDD
 
 // Récupération des infos à jour depuis la BDD
 $req = $pdo->prepare('SELECT nom, email, role, mot_de_passe, session_version FROM utilisateurs WHERE id = ?');
 $req->execute([$u['id']]);
 $userDb = $req->fetch();
+
+if ($userDb) {
+    $nomActuel = $userDb['nom'] ?? $nomActuel;
+    $emailActuel = $userDb['email'] ?? $emailActuel;
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verifier();
