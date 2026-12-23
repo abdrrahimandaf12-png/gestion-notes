@@ -1,0 +1,21 @@
+# Secrets et configuration locale (ne jamais versionner)
+.env
+.env.*
+!.env.example
+
+# Dépendances Composer (régénérées par `composer install`)
+/vendor/
+
+# Journaux et fichiers temporaires
+*.log
+*.tmp
+
+# Système
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Éditeurs
+.idea/
+.vscode/
+*.swp
